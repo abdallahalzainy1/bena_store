@@ -1,4 +1,4 @@
-package com.zainyx.proft
+package com.zainyx.proft2
 
 import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
@@ -15,7 +15,7 @@ import android.os.Bundle
 import android.view.WindowManager
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "com.zainyx.proft/screentime"
+    private val CHANNEL = "com.zainyx.proft2/screentime"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

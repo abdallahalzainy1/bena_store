@@ -1,100 +1,78 @@
-import 'dart:ui';
+import 'package:bena_srtoe/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'dashboard_page.dart';
-import 'notfictions.dart';
-import 'tasks_page.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 import 'firebase_options.dart';
+import 'create_account.dart';
 
 void main() async {
+  
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // بعد التهيئة، نشغل التطبيق
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  Future<Widget> _getInitialPage() async {
+    // نحصل على المستخدم الحالي من Firebase Auth
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user != null) {
+      // المعرف (UID)
+      String uid = user.uid;
+
+      // نبحث عن مستند بهذا الاسم في كولكشن users
+      DocumentSnapshot userDoc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .get();
+
+      if (userDoc.exists) {
+        // المستخدم موجود => نروح للصفحة الرئيسية
+        return  home();
+      }
+    }
+
+    // إما المستخدم مش مسجل دخول، أو مفيش مستند ليه => نروح لإنشاء الحساب
+    return const SignUpPage();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Task Manager App',
+      title: 'Bena SRT App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF394296),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
         fontFamily: 'Cairo',
       ),
-      home: const MainNavigationPage(),
-    );
-  }
-}
-
-class MainNavigationPage extends StatefulWidget {
-  const MainNavigationPage({super.key});
-
-  @override
-  State<MainNavigationPage> createState() => _MainNavigationPageState();
-}
-
-class _MainNavigationPageState extends State<MainNavigationPage> {
-  int _currentIndex = 0;
-
-  final List<Widget> _pages = [
-    const DashboardPage(),
-    const TasksPage(),
-     NotificationPage(), // الصفحة الجديدة
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: _pages[_currentIndex],
-      bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(15),
-          topRight: Radius.circular(15),
-        ),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            color: Colors.white.withOpacity(0.4),
-            child: BottomNavigationBar(
-              currentIndex: _currentIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-              type: BottomNavigationBarType.fixed,
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              selectedItemColor: const Color(0xFF394296),
-              unselectedItemColor: const Color(0xFFfdca3f),
-              showSelectedLabels: false,
-              showUnselectedLabels: false,
-              items: const [
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.dashboard, size: 30),
-                  label: '',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.task, size: 30),
-                  label: '',
-                ),
-                BottomNavigationBarItem( // أضف هذا العنصر الثالث
-                  icon: Icon(Icons.notifications, size: 30),
-                  label: '',
-                ),
-              ],
-            ),
-          ),
-        ),
+      home: FutureBuilder<Widget>(
+        future: _getInitialPage(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            // أثناء تحميل البيانات من فايربيز
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          } else if (snapshot.hasError) {
+            // في حالة وجود خطأ
+            return Scaffold(
+              body: Center(child: Text('حدث خطأ: ${snapshot.error}')),
+            );
+          } else {
+            // توجيه المستخدم حسب الحالة
+            return snapshot.data!;
+          }
+        },
       ),
     );
   }

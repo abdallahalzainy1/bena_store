@@ -32,7 +32,7 @@
     </queries>
 
     <application
-        android:label="Bena"
+        android:label="bena_store"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:enableOnBackInvokedCallback="true"

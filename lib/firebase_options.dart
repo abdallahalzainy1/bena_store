@@ -50,21 +50,21 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC7XD8kGfEtAr5RDpdtRI5P0FVOKJsxgxo',
-    appId: '1:140546834770:android:0b1e55778b68c98d0f7a8b',
-    messagingSenderId: '140546834770',
-    projectId: 'popu-5017d',
-    storageBucket: 'popu-5017d.firebasestorage.app',
+    apiKey: 'AIzaSyDcoJnNlYnawvmhTRju4AU6wWtw2UKLaHY',
+    appId: '1:174580070645:android:d6384ecc197efe173bedbc',
+    messagingSenderId: '174580070645',
+    projectId: 'proft-433d9',
+    storageBucket: 'proft-433d9.firebasestorage.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDPkG-aZr78c0yIQuJ6qGffj2gM4vB5jQY',
-    appId: '1:140546834770:web:7ac940d037aedae50f7a8b',
-    messagingSenderId: '140546834770',
-    projectId: 'popu-5017d',
-    authDomain: 'popu-5017d.firebaseapp.com',
-    storageBucket: 'popu-5017d.firebasestorage.app',
-    measurementId: 'G-8YYME1LHJR',
+    apiKey: 'AIzaSyBhdYrmpkWC9J4CILB7ZyGjFVbKW8URFXE',
+    appId: '1:174580070645:web:ddb0cc6a8d618c923bedbc',
+    messagingSenderId: '174580070645',
+    projectId: 'proft-433d9',
+    authDomain: 'proft-433d9.firebaseapp.com',
+    storageBucket: 'proft-433d9.firebasestorage.app',
+    measurementId: 'G-HL0Y5SQB06',
   );
 
 }
